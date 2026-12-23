@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://raw.githubusercontent.com/antvgr/smartthings-card/main/images/banner.webp" alt="SmartThings laundry card: washer, dryer, oven, dishwasher and coffee machine tiles" width="100%">
+  <img src="https://raw.githubusercontent.com/antvgr/smartthings-card/main/images/banner.webp" alt="SmartThings laundry card: the tiles on the dashboard, and the open washer dialog" width="100%">
 </p>
 
 <p align="center">
