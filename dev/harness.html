@@ -11,7 +11,7 @@ customElements.define("ha-icon", class extends HTMLElement{connectedCallback(){t
 </script>
 <script type="module" src="../smartthings-laundry-card.js"></script>
 </head><body>
-<div id="w"></div><div id="d"></div><div id="lw"></div><div id="lo"></div><div id="ll"></div>
+<div id="w"></div><div id="d"></div><div id="lw"></div><div id="lo"></div>
 <script type="module">
 const now=Date.now();
 function st(id,state,attrs={}){return {entity_id:id,state,attributes:attrs}}
@@ -60,11 +60,12 @@ for (const [d,modes] of [["LO",["no_operation","Autocook","convection","Top Heat
   addLocal(d,`number.${p}_t`,"cook_time",on?"35":"0",{min:0,max:1439,step:1,unit_of_measurement:"min"});
   addLocal(d,`button.${p}_start`,"start_cooking","unknown");addLocal(d,`button.${p}_stop`,"stop","unknown");
 }
+addLocal("LL","binary_sensor.ll_div","divider","on");
 addLocal("LO","switch.lo_lamp","lamp","off");addLocal("LO","switch.lo_sound","sound","off");addLocal("LO","switch.lo_fp","fast_preheat","off");
 addLocal("LO","binary_sensor.lo_door","door_open","off",{device_class:"door"});
 addLocal("LO","binary_sensor.lo_rc","remote_control","on");addLocal("LO","binary_sensor.lo_cl","child_lock","on",{device_class:"lock"});
 const lang=new URLSearchParams(location.search).get("lang")||"it";
-const hass={states:S,entities:E,devices:{W:{name:"Lavatrice"},D:{name:"Asciugatrice"},LW:{name:"Machine à laver"},LO:{name:"Four"},LL:{name:"Four, bas",via_device_id:"LO"}},language:lang,locale:{language:lang},
+const hass={states:S,entities:E,devices:{W:{name:"Lavatrice"},D:{name:"Asciugatrice"},LW:{name:"Machine à laver"},LO:{name:"Samsung Oven Main oven"},LL:{name:"Samsung Oven Lower oven",via_device_id:"LO"}},language:lang,locale:{language:lang},
  // As in Home Assistant, a state without a translation comes back raw.
  formatEntityState:(s,v)=>{const o=v??s.state; return /^[a-z_]+$/.test(o)?o.replace(/_/g," "):o},
  callService:async(d,sv,data)=>{console.log("CALL",d,sv,JSON.stringify(data)); if(data.entity_id==="select.d_op") throw new Error("Can only be updated when remote control is enabled");
@@ -74,5 +75,5 @@ const hass={states:S,entities:E,devices:{W:{name:"Lavatrice"},D:{name:"Asciugatr
 window.S=S; window.E=E; window.refresh=()=>{const h={...hass,states:{...S}}; window.cards.forEach(c=>c.hass=h);};
 await customElements.whenDefined("smartthings-laundry-card");
 window.cards=[];
-for (const [el,dev] of [["w","W"],["d","D"],["lw","LW"],["lo","LO"],["ll","LL"]]) {const c=document.createElement("smartthings-laundry-card");c.setConfig({device_id:dev});c.hass=hass;document.getElementById(el).appendChild(c);cards.push(c);}
+for (const [el,dev] of [["w","W"],["d","D"],["lw","LW"],["lo","LO"]]) {const c=document.createElement("smartthings-laundry-card");c.setConfig({device_id:dev});c.hass=hass;document.getElementById(el).appendChild(c);cards.push(c);}
 </script></body></html>

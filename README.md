@@ -13,6 +13,7 @@ For an oven (LocalThings only):
 - preheat and cooking phases, current and target temperature, remaining time
 - cooking mode, temperature, cook time, fast preheat, natural steam, lamp and sound
 - start and stop. Stop works without remote control, start needs it.
+- both cavities of a dual cavity oven in one card, with a tab each. The card follows the divider: without it, the oven shows as a single cavity.
 
 The card finds the entities of the device by `translation_key`, so it does not depend on entity IDs.
 
@@ -20,7 +21,7 @@ The card finds the entities of the device by `translation_key`, so it does not d
 | --- | --- | --- |
 | Washer | yes | yes |
 | Dryer | yes | yes |
-| Oven | no | yes, one card per cavity |
+| Oven | no | yes, one card for both cavities |
 
 With SmartThings, the washer and dryer entities (cycle selects, delay end, dispense amounts) are required.
 
@@ -48,7 +49,7 @@ The accent color is the theme `--primary-color`.
 
 ```yaml
 type: custom:smartthings-laundry-card
-device_id: <device id of the washer, dryer or oven cavity>
+device_id: <device id of the washer, dryer or oven>
 name: Lavatrice # optional
 ignore_remote_control: false # optional
 ```
