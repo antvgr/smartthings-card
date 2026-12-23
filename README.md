@@ -4,7 +4,6 @@
 
 <p align="center">
   <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-custom-41BDF5.svg" alt="HACS custom repository"></a>
-  <a href="https://github.com/antvgr/smartthings-card/actions/workflows/validate.yaml"><img src="https://github.com/antvgr/smartthings-card/actions/workflows/validate.yaml/badge.svg" alt="Validation status"></a>
   <a href="COPYING.LESSER"><img src="https://img.shields.io/badge/license-LGPL--3.0--or--later-blue.svg" alt="License: LGPL 3.0 or later"></a>
 </p>
 
