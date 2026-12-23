@@ -10,7 +10,7 @@
  *   ignore_remote_control: true   # optional, see README
  */
 
-const VERSION = "1.4.0";
+const VERSION = "1.4.1";
 
 // Entities are found by translation_key, entity_ids differ per device.
 const SMARTTHINGS_ROLES = {
@@ -141,7 +141,7 @@ const I18N = {
     oven: "Forno", preheat: "Preriscaldamento", cook: "Cottura", mode: "Modalità di cottura",
     setpoint: "Temperatura", cookTime: "Durata cottura", no_timer: "Senza timer", fastPreheat: "Preriscaldamento rapido",
     naturalSteam: "Vapore naturale", lamp: "Luce", sound: "Suono", door_open: "Porta aperta",
-    pick_mode: "Scegli una modalità di cottura per avviare il forno.", upper: "Alto", lower: "Basso", whole_oven: "Divisorio non inserito: forno intero", soilLevel: "Grado di sporco", preWash: "Prelavaggio", intensive: "Intensivo",
+    pick_mode: "Scegli una modalità di cottura per avviare il forno.", upper: "Alto", lower: "Basso", soilLevel: "Grado di sporco", preWash: "Prelavaggio", intensive: "Intensivo",
     delayStart: "Partenza ritardata",
   },
   en: {
@@ -167,7 +167,7 @@ const I18N = {
     oven: "Oven", preheat: "Preheating", cook: "Cooking", mode: "Cooking mode",
     setpoint: "Temperature", cookTime: "Cook time", no_timer: "No timer", fastPreheat: "Fast preheat",
     naturalSteam: "Natural steam", lamp: "Lamp", sound: "Sound", door_open: "Door open",
-    pick_mode: "Pick a cooking mode to start the oven.", upper: "Upper", lower: "Lower", whole_oven: "Divider not in: whole oven", soilLevel: "Soil level", preWash: "Pre-wash", intensive: "Intensive",
+    pick_mode: "Pick a cooking mode to start the oven.", upper: "Upper", lower: "Lower", soilLevel: "Soil level", preWash: "Pre-wash", intensive: "Intensive",
     delayStart: "Delay start",
   },
   fr: {
@@ -193,7 +193,7 @@ const I18N = {
     oven: "Four", preheat: "Préchauffage", cook: "Cuisson", mode: "Mode de cuisson",
     setpoint: "Température", cookTime: "Temps de cuisson", no_timer: "Sans minuterie", fastPreheat: "Préchauffage rapide",
     naturalSteam: "Vapeur naturelle", lamp: "Lampe", sound: "Son", door_open: "Porte ouverte",
-    pick_mode: "Choisissez un mode de cuisson pour lancer le four.", upper: "Haut", lower: "Bas", whole_oven: "Séparateur non installé : four entier", soilLevel: "Degré de salissure", preWash: "Prélavage", intensive: "Intensif",
+    pick_mode: "Choisissez un mode de cuisson pour lancer le four.", upper: "Haut", lower: "Bas", soilLevel: "Degré de salissure", preWash: "Prélavage", intensive: "Intensif",
     delayStart: "Départ différé",
   },
 };
@@ -326,7 +326,6 @@ function readAppliances(hass, config) {
   // Without its divider the oven is a single cavity, driven by the main device,
   // though the lower one keeps offering modes. Never hide a cavity that cooks.
   const usable = others.filter((c) => c.active || (isKnown(c.ents.divider) ? c.ents.divider.state === "on" : c.available));
-  main.wholeOven = others.length > 0 && !usable.length && others.some((c) => c.ents.divider?.state === "off");
   const cavities = [main, ...usable];
   if (cavities.length > 1)
     cavities.forEach((c, i) => {
@@ -711,7 +710,6 @@ class SmartThingsLaundryDialog extends HTMLElement {
           </div>
           ${a.available && !a.remoteOn ? `<div class="banner"><ha-icon icon="mdi:remote-off"></ha-icon><span>${esc(t(a.active && a.buttons && operation(a, "stop") ? "remote_off_stop" : "remote_off"))}</span></div>` : ""}
           ${a.available && a.remoteOn && a.needsMode ? `<div class="banner soft"><ha-icon icon="mdi:information-outline"></ha-icon><span>${esc(t("pick_mode"))}</span></div>` : ""}
-          ${a.wholeOven ? `<div class="banner soft"><ha-icon icon="mdi:view-split-horizontal"></ha-icon><span>${esc(t("whole_oven"))}</span></div>` : ""}
           ${a.ents.door?.state === "on" ? `<div class="banner soft"><ha-icon icon="mdi:door-open"></ha-icon><span>${esc(t("door_open"))}</span></div>` : ""}
           ${a.childLocked ? `<div class="banner soft"><ha-icon icon="mdi:lock"></ha-icon><span>${esc(t("child_lock"))}</span></div>` : ""}
           ${this._error ? `<div class="banner error"><ha-icon icon="mdi:alert-circle-outline"></ha-icon><span>${esc(this._error)}</span></div>` : ""}
